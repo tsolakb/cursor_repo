@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: social-dance-api
+  datasource:
+    url: jdbc:h2:file:./data/socialdance;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-secret-change-in-production-min-32-chars!!}
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: http://localhost:5173
+  upload:
+    banner-dir: ./uploads/banners
+  base-url: ${APP_BASE_URL:http://localhost:8080}
